@@ -154,46 +154,46 @@ double core(void* raw_Args){
 	std::cout << "saving results..." << std::endl;
 	std::string path_result = save_path(args->DIR_RESULT, identifier, args->dt, args->obs_index + 1);
 	
-	// save_params(args->DIR_RESULT, args->secid, args->PATH_ATMOSPHERE, "_atm"+std::to_string(args->number_of_iteration)+".dat");/* atmosphereも保存しておく */
-	// save_params(args->DIR_RESULT, args->secid, args->PATH_STDIN, "_stdin.txt");
+	save_params(args->DIR_RESULT, args->secid, args->PATH_ATMOSPHERE, "_atm"+std::to_string(args->number_of_iteration)+".dat");/* atmosphereも保存しておく */
+	save_params(args->DIR_RESULT, args->secid, args->PATH_STDIN, "_stdin.txt");
 	save_params(args->DIR_RESULT, args->secid, args->PATH_CONFIG, "_config.conf");
 	args->SRWeights.save(args->DIR_RESULT+"/"+args->secid+"_SRF.dat");
 
-	// std::string RawEachWL_header = "# height ";
-	// for(int ii=0; ii<args->SRWeights.N(); ii++){
-	// 	RawEachWL_header += std::to_string(args->SRWeights.wavelength(ii)) + " ";
-	// }
-	// RawEachWL_header += "[nm]\n";
-	// RawEachWL_header += "#        rad rad(NN.rad) sd(NN)\n";
-	// double** height_radiance_each_wl = new double* [4*(args->SRWeights.N())+1];
-	// height_radiance_each_wl[0] = args->heights;
-	// for(int ii=0; ii<args->SRWeights.N(); ii++){
-	// 	height_radiance_each_wl[4*ii+1] = radiance_each_wl[ii];
-	// 	height_radiance_each_wl[4*ii+2] = radiance_sd_each_wl[ii];
-	// 	height_radiance_each_wl[4*ii+3] = rad_NN_each_wl[ii];
-	// 	height_radiance_each_wl[4*ii+4] = rad_NN_sd_each_wl[ii];
-	// }
-	// readwrite::save_data(args->DIR_RESULT+"/"+identifier+"_RawEachWL.dat", RawEachWL_header, args->Nheights, 4*args->SRWeights.N()+1, height_radiance_each_wl, 8);
+	std::string RawEachWL_header = "# height ";
+	for(int ii=0; ii<args->SRWeights.N(); ii++){
+		RawEachWL_header += std::to_string(args->SRWeights.wavelength(ii)) + " ";
+	}
+	RawEachWL_header += "[nm]\n";
+	RawEachWL_header += "#        rad rad(NN.rad) sd(NN)\n";
+	double** height_radiance_each_wl = new double* [4*(args->SRWeights.N())+1];
+	height_radiance_each_wl[0] = args->heights;
+	for(int ii=0; ii<args->SRWeights.N(); ii++){
+		height_radiance_each_wl[4*ii+1] = radiance_each_wl[ii];
+		height_radiance_each_wl[4*ii+2] = radiance_sd_each_wl[ii];
+		height_radiance_each_wl[4*ii+3] = rad_NN_each_wl[ii];
+		height_radiance_each_wl[4*ii+4] = rad_NN_sd_each_wl[ii];
+	}
+	readwrite::save_data(args->DIR_RESULT+"/"+identifier+"_RawEachWL.dat", RawEachWL_header, args->Nheights, 4*args->SRWeights.N()+1, height_radiance_each_wl, 8);
 
-	// std::string PhotonsEachWL_header = "# height ";
-	// for(int ii=0; ii<args->SRWeights.N(); ii++){
-	// 	PhotonsEachWL_header += std::to_string(args->SRWeights.wavelength(ii)) + " ";
-	// }
-	// RawEachWL_header += "[nm]\n";
-	// int** height_photons_seconds_each_wl = new int* [2*(args->SRWeights.N())+1];
-	// height_photons_seconds_each_wl[0] = new int[args->Nheights];
-	// for(int ii=0; ii<args->Nheights; ++ii){
-	// 	height_photons_seconds_each_wl[0][ii] = static_cast<int>(std::round(args->heights[ii]));
-	// }
-	// for(int ii=0; ii<args->SRWeights.N(); ii++){
-	// 	height_photons_seconds_each_wl[2*ii+1] = photons_each_wl[ii];
-	// 	height_photons_seconds_each_wl[2*ii+2] = seconds_each_wl[ii];
-	// }
-	// readwrite::save_data(args->DIR_RESULT+"/"+identifier+"_PhotonsSecondsEachWL.dat", PhotonsEachWL_header, args->Nheights, 2*args->SRWeights.N()+1, height_photons_seconds_each_wl);
-	// 
-	// delete[] height_radiance_each_wl;
-	// delete[] height_photons_seconds_each_wl[0];
-	// delete[] height_photons_seconds_each_wl;
+	std::string PhotonsEachWL_header = "# height ";
+	for(int ii=0; ii<args->SRWeights.N(); ii++){
+		PhotonsEachWL_header += std::to_string(args->SRWeights.wavelength(ii)) + " ";
+	}
+	RawEachWL_header += "[nm]\n";
+	int** height_photons_seconds_each_wl = new int* [2*(args->SRWeights.N())+1];
+	height_photons_seconds_each_wl[0] = new int[args->Nheights];
+	for(int ii=0; ii<args->Nheights; ++ii){
+		height_photons_seconds_each_wl[0][ii] = static_cast<int>(std::round(args->heights[ii]));
+	}
+	for(int ii=0; ii<args->SRWeights.N(); ii++){
+		height_photons_seconds_each_wl[2*ii+1] = photons_each_wl[ii];
+		height_photons_seconds_each_wl[2*ii+2] = seconds_each_wl[ii];
+	}
+	readwrite::save_data(args->DIR_RESULT+"/"+identifier+"_PhotonsSecondsEachWL.dat", PhotonsEachWL_header, args->Nheights, 2*args->SRWeights.N()+1, height_photons_seconds_each_wl);
+	
+	delete[] height_radiance_each_wl;
+	delete[] height_photons_seconds_each_wl[0];
+	delete[] height_photons_seconds_each_wl;
 	for(int ii=0; ii<args->SRWeights.N(); ii++){
 		delete[] radiance_each_wl[ii];
 		delete[] rad_NN_each_wl[ii];
@@ -237,39 +237,39 @@ double core(void* raw_Args){
 		fitted_var[ii] = fitted_var[ii] * a_offset[0] * a_offset[0];/* fitted/smoothed を掛ける（分散なので2乗） */
 	}
 	
-	// double** processed_results = new double* [8];
+	double** processed_results = new double* [8];
 	double log_square_error = fit::root_mean_square_log_error( args->i_bottom, args->i_top, args->obs.Data(), fitted );
 	
-	// processed_results[0] = args->heights;
-	// processed_results[1] = args->obs.Data();
-	// processed_results[2] = radiance;
-	// processed_results[3] = smoothed;
-	// processed_results[4] = fitted;
-	// processed_results[5] = rad_NN;
-	// processed_results[6] = rad_NN_var;
-	// processed_results[7] = fitted_var;
-	// double ld_alpha = args->on_ground.alpha();
-	// std::string header = 
-	// 	"# secid: " + args->secid + "\n"
-	// 	+"# number_of_iteration: " + std::to_string(args->number_of_iteration) + "\n"
-	// 	+ "# longitude: " + std::to_string(args->on_ground.longitude()) + "\n"
-	// 	+ "# latitude: " + std::to_string(args->on_ground.latitude()) + "\n"
-	// 	+ "# ld_alpha: " + std::to_string(ld_alpha) + "[rad] = " + std::to_string(ld_alpha*Rad2Deg) + "deg" + "\n"
-	// 	+ "# date: " + std::to_string(args->dt.Year())+" "+std::to_string(args->dt.Month())+" "+std::to_string(args->dt.Date()) +"\n"
-	// 	+ "# time: " + std::to_string(args->dt.Hour())+":"+std::to_string(args->dt.Minute())+":"+std::to_string(args->dt.Second())+" UT, Hour="+std::to_string(args->dt.HourWithDecimal()) +"\n"
-	// 	+ "# sza_on_ground: " + std::to_string(args->sza_on_ground) +"\n"
-	// 	+ "# phi0_on_ground: " + std::to_string(args->phi0_on_ground) + "\n"
-	// 	+ "# i_bottom: " + std::to_string(args->i_bottom) + ", i_top: " + std::to_string(args->i_top) + "\n"
-	// 	+ "# atm_i_bottom: " + std::to_string(args->atm_i_bottom) + ", atm_i_top: " + std::to_string(args->atm_i_top) + "\n"
-	// 	+ "# a: " + std::to_string(a_offset[0]) + ", offset: " + std::to_string(a_offset[1]) + "\n"
-	// 	+ "# N_running_mean: " + std::to_string(args->N_running_mean) + "\n"
-	// 	+ "# log_square_error: " + std::to_string(log_square_error) + "\n"
-	// 	+ "# height observed sumulated smoothed fitted sim_raw sim_raw_variance fitted_variance\n";
-	// readwrite::save_data(path_result, header, args->Nheights,  8, processed_results, 8);/* 最適化を回し始めたら不要、/tmp/に入れてもいいかも */
-	// delete[] processed_results;
+	processed_results[0] = args->heights;
+	processed_results[1] = args->obs.Data();
+	processed_results[2] = radiance;
+	processed_results[3] = smoothed;
+	processed_results[4] = fitted;
+	processed_results[5] = rad_NN;
+	processed_results[6] = rad_NN_var;
+	processed_results[7] = fitted_var;
+	double ld_alpha = args->on_ground.alpha();
+	std::string header = 
+		"# secid: " + args->secid + "\n"
+		+"# number_of_iteration: " + std::to_string(args->number_of_iteration) + "\n"
+		+ "# longitude: " + std::to_string(args->on_ground.longitude()) + "\n"
+		+ "# latitude: " + std::to_string(args->on_ground.latitude()) + "\n"
+		+ "# ld_alpha: " + std::to_string(ld_alpha) + "[rad] = " + std::to_string(ld_alpha*Rad2Deg) + "deg" + "\n"
+		+ "# date: " + std::to_string(args->dt.Year())+" "+std::to_string(args->dt.Month())+" "+std::to_string(args->dt.Date()) +"\n"
+		+ "# time: " + std::to_string(args->dt.Hour())+":"+std::to_string(args->dt.Minute())+":"+std::to_string(args->dt.Second())+" UT, Hour="+std::to_string(args->dt.HourWithDecimal()) +"\n"
+		+ "# sza_on_ground: " + std::to_string(args->sza_on_ground) +"\n"
+		+ "# phi0_on_ground: " + std::to_string(args->phi0_on_ground) + "\n"
+		+ "# i_bottom: " + std::to_string(args->i_bottom) + ", i_top: " + std::to_string(args->i_top) + "\n"
+		+ "# atm_i_bottom: " + std::to_string(args->atm_i_bottom) + ", atm_i_top: " + std::to_string(args->atm_i_top) + "\n"
+		+ "# a: " + std::to_string(a_offset[0]) + ", offset: " + std::to_string(a_offset[1]) + "\n"
+		+ "# N_running_mean: " + std::to_string(args->N_running_mean) + "\n"
+		+ "# log_square_error: " + std::to_string(log_square_error) + "\n"
+		+ "# height observed sumulated smoothed fitted sim_raw sim_raw_variance fitted_variance\n";
+	readwrite::save_data(path_result, header, args->Nheights,  8, processed_results, 8);/* 最適化を回し始めたら不要、/tmp/に入れてもいいかも */
+	delete[] processed_results;
+	
 	
 	delete[] radiance;
-	delete[] smoothed;
 	delete[] rad_NN;
 	delete[] rad_NN_var;
 	delete[] fitted;
