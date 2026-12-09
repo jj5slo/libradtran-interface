@@ -265,7 +265,9 @@ double core(void* raw_Args){
 		+ "# N_running_mean: " + std::to_string(args->N_running_mean) + "\n"
 		+ "# log_square_error: " + std::to_string(log_square_error) + "\n"
 		+ "# height observed sumulated smoothed fitted sim_raw sim_raw_variance fitted_variance\n";
-	readwrite::save_data(path_result, header, args->Nheights,  8, processed_results, 8);/* 最適化を回し始めたら不要、/tmp/に入れてもいいかも */
+	if(args->number_of_iteration == 0){
+		readwrite::save_data(path_result, header, args->Nheights,  8, processed_results, 8);/* 最適化を回し始めたら不要、/tmp/に入れてもいいかも */
+	}
 	delete[] processed_results;
 	
 	
