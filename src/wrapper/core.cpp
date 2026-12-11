@@ -154,7 +154,7 @@ double core(void* raw_Args){
 	std::cout << "saving results..." << std::endl;
 	std::string path_result = save_path(args->DIR_RESULT, identifier, args->dt, args->obs_index + 1);
 	
-	save_params(args->DIR_RESULT, args->secid, args->PATH_ATMOSPHERE, "_atm"+std::to_string(args->number_of_iteration)+".dat");/* atmosphereも保存しておく */
+//	save_params(args->DIR_RESULT, args->secid, args->PATH_ATMOSPHERE, "_atm"+std::to_string(args->number_of_iteration)+".dat");/* atmosphereも保存しておく */
 	save_params(args->DIR_RESULT, args->secid, args->PATH_STDIN, "_stdin.txt");
 	save_params(args->DIR_RESULT, args->secid, args->PATH_CONFIG, "_config.conf");
 	args->SRWeights.save(args->DIR_RESULT+"/"+args->secid+"_SRF.dat");
@@ -265,9 +265,9 @@ double core(void* raw_Args){
 		+ "# N_running_mean: " + std::to_string(args->N_running_mean) + "\n"
 		+ "# log_square_error: " + std::to_string(log_square_error) + "\n"
 		+ "# height observed sumulated smoothed fitted sim_raw sim_raw_variance fitted_variance\n";
-	if(args->number_of_iteration == 0){
-		readwrite::save_data(path_result, header, args->Nheights,  8, processed_results, 8);/* 最適化を回し始めたら不要、/tmp/に入れてもいいかも */
-	}
+//	if(args->number_of_iteration == 0){
+	readwrite::save_data(path_result, header, args->Nheights,  8, processed_results, 8);/* 最適化を回し始めたら不要、/tmp/に入れてもいいかも */
+//	}
 	delete[] processed_results;
 	
 	
